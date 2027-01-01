@@ -1,0 +1,6 @@
+{
+  "name": "Hook Affiliate BM",
+  "description": "Jana hook video pendek, caption TikTok dan CTA Bahasa Melayu santai Malaysia untuk affiliate TikTok dan Shopee.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
