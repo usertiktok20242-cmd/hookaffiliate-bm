@@ -77,6 +77,26 @@ async function startServer() {
 
   if (process.env.NODE_ENV === 'production') {
     const distPath = path.resolve(__dirname, 'dist');
+    const pwaFiles: Record<string, string> = {
+      'manifest.webmanifest': 'application/manifest+json; charset=utf-8',
+      'sw.js': 'application/javascript; charset=utf-8',
+      'favicon.ico': 'image/x-icon',
+      'favicon-32x32.png': 'image/png',
+      'apple-touch-icon.png': 'image/png',
+      'icons/icon-192.png': 'image/png',
+      'icons/icon-512.png': 'image/png',
+      'icons/icon-512-maskable.png': 'image/png',
+    };
+    for (const [file, contentType] of Object.entries(pwaFiles)) {
+      app.get('/' + file, (_req, res) => {
+        res.sendFile(path.join(distPath, file), {
+          headers: {
+            'Content-Type': contentType,
+            'Cache-Control': 'no-cache',
+          },
+        });
+      });
+    }
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
